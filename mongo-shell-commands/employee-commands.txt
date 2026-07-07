@@ -1,0 +1,69 @@
+============================================
+MONGODB LAB - EMPLOYEE DATABASE COMMANDS
+============================================
+
+# 1. Check MongoDB Version
+db.version()
+# Output: 4.4.29
+
+# 2. List Databases
+show dbs
+# Output: admin, config, local
+
+# 3. Create/Switch to employeeDB
+use employeeDB
+# Output: switched to db employeeDB
+
+# 4. Create employees Collection
+db.createCollection("employees")
+# Output: { ok: 1 }
+
+# 5. Show Collections
+show collections
+# Output: employees
+
+# 6. Insert First Employee
+db.employees.insert({"emp_name":"Ray Renolds","Department":"IT", "salary":7500, "onsite":false})
+# Output: { acknowledged: true, insertedIds: { '0': ObjectId('6a4d32a0fb738dcb9d9dc29d') } }
+
+# 7. Insert Second Employee
+db.employees.insert({"emp_name":"Matt Aniston","Department":"HR", "salary":6000, "onsite":true})
+# Output: { acknowledged: true, insertedIds: { '0': ObjectId('6a4d3307fb738dcb9d9dc29e') } }
+
+# 8. Insert Multiple Employees
+db.employees.insert([
+  {"emp_name":"Monica Perry","Department":"Admin", "salary":5000, "onsite":true},
+  {"emp_name":"Rachel Tribbiani","Department":"IT", "salary":9000, "onsite":false}
+])
+# Output: { acknowledged: true, insertedIds: { '0': ObjectId('6a4d3363fb738dcb9d9dc29f'), '1': ObjectId('6a4d3363fb738dcb9d9dc2a0') } }
+
+# 9. Count Documents
+db.employees.countDocuments()
+# Output: 4
+
+# 10. List All Documents
+db.employees.find()
+# Output: All 4 employees listed below...
+
+# 11. Filter by Department
+db.employees.find({ Department: "IT" })
+
+# 12. Filter by Salary
+db.employees.find({ salary: { $gte: 6000 } })
+
+# 13. Filter by Onsite Status
+db.employees.find({ onsite: true })
+
+# 14. Disconnect
+exit
+
+============================================
+EMPLOYEE DATA
+============================================
+| # | Employee           | Department | Salary | Onsite |
+|---|--------------------|------------|--------|--------|
+| 1 | Ray Renolds        | IT         | 7,500  | No     |
+| 2 | Matt Aniston       | HR         | 6,000  | Yes    |
+| 3 | Monica Perry       | Admin      | 5,000  | Yes    |
+| 4 | Rachel Tribbiani   | IT         | 9,000  | No     |
+============================================
